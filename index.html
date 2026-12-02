@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualiseur de transformations matricielles 2D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>Visualiseur de transformations matricielles 2D</h1>
+    <p>Deuxième livrable : un polygone, 9 transformations, la composition et son historique.</p>
+  </header>
+  <main>
+    <div class="atelier">
+
+        <div class="carte zone-points">
+          <h2>1. Le polygone</h2>
+          <p class="aide">Entrez au moins 3 points. Ils sont reliés dans l'ordre de saisie.</p>
+          <div id="liste-points"></div>
+          <div class="rangee">
+            <button type="button" id="btn-ajouter-point">+ Ajouter un point</button>
+          </div>
+          <p id="msg-points" class="erreur" role="alert"></p>
+          <p class="aide">Exemples de démonstration :</p>
+          <div id="exemples" class="rangee">
+            <button type="button" class="secondaire" data-exemple="triangle">Démo 1 : triangle, 3 transformations</button>
+            <button type="button" class="secondaire" data-exemple="quadrilatere">Démo 2 : quadrilatère, 2 transformations</button>
+            <button type="button" class="secondaire" data-exemple="rotation-puis-translation">Rotation puis translation (démo 3)</button>
+            <button type="button" class="secondaire" data-exemple="translation-puis-rotation">Comparaison : translation puis rotation</button>
+          </div>
+        </div>
+
+        <div class="carte zone-dessin">
+          <h2>Le repère</h2>
+          <canvas id="canvas" role="img" aria-label="Repère cartésien avec le polygone original et le polygone transformé"></canvas>
+          <p class="legende"><span class="pastille or"></span> Original (pointillés) <span class="pastille rouge"></span> Transformé</p>
+        </div>
+
+        <div class="carte zone-transfos">
+          <h2>2. Les transformations</h2>
+          <p class="aide">Chaque transformation s'ajoute aux précédentes (composition). Le dessin change tout de suite.</p>
+          <div id="menu-transformations" class="grille-transfos"></div>
+          <p id="msg-transfo" class="erreur" role="alert"></p>
+        </div>
+
+        <div class="carte zone-historique">
+          <h2>3. Historique</h2>
+          <ol id="historique" class="historique"></ol>
+          <div class="rangee">
+            <button type="button" id="btn-annuler" class="secondaire" disabled>Annuler la dernière</button>
+            <button type="button" id="btn-reinitialiser" class="secondaire" disabled>Revenir au polygone original</button>
+          </div>
+        </div>
+
+        <div class="carte zone-matrice">
+          <h2>Matrice totale</h2>
+          <div id="matrice-totale" class="centre"></div>
+          <p id="explication-ordre" class="aide"></p>
+        </div>
+
+        <div class="carte zone-sommets">
+          <h2>Les sommets</h2>
+          <table id="tableau-sommets" class="tableau"></table>
+        </div>
+
+      </div>
+  </main>
+  <script src="js/matrices.js"></script>
+  <script src="js/modele.js"></script>
+  <script src="js/affichage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/atelier.js"></script>
+  <script>window.Atelier.demarrer();</script>
+</body>
+</html>

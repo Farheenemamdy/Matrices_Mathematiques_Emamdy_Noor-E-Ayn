@@ -1,0 +1,56 @@
+/* Visualiseur de transformations matricielles 2D : mise en page simple et sobre. */
+:root { --bleu: #1d4ed8; --orange: #d97706; --gris: #555; --bord: #d4d4d4; --fond: #f6f7f9; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; color: #222; background: var(--fond); line-height: 1.45; }
+
+.entete { background: #fff; border-bottom: 1px solid var(--bord); padding: .8rem 1rem; }
+.entete h1 { margin: 0; font-size: 1.3rem; }
+.entete p { margin: .2rem 0 0; color: var(--gris); font-size: .95rem; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.atelier { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.carte { background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 1rem; }
+.carte h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.aide { color: var(--gris); font-size: .92rem; margin: .3rem 0; }
+.erreur { color: #b91c1c; min-height: 1.2em; margin: .3rem 0; }
+.centre { display: flex; justify-content: center; }
+
+button { font: inherit; padding: .5rem .8rem; border: 1px solid var(--bleu); background: var(--bleu); color: #fff; border-radius: 6px; cursor: pointer; }
+button.secondaire { background: #fff; color: var(--bleu); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.rangee { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+
+input[type=text] { font: inherit; width: 4.5rem; padding: .35rem; border: 1px solid #aaa; border-radius: 5px; }
+.ligne-point { display: flex; align-items: center; gap: .6rem; margin: .4rem 0; }
+.nom-point { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--bleu); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; }
+button.petit { padding: .3rem .6rem; background: #fff; color: #b91c1c; border-color: #b91c1c; }
+
+canvas { width: 100%; height: 360px; display: block; border: 1px solid var(--bord); border-radius: 6px; }
+.legende { font-size: .9rem; margin: .5rem 0 0; }
+.pastille { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: middle; margin: 0 .2rem 0 .6rem; }
+.pastille.or { background: var(--orange); }
+.pastille.rouge { background: var(--bleu); }
+
+.grille-transfos { display: grid; gap: .6rem; grid-template-columns: 1fr; }
+.carte-transfo { border: 1px solid var(--bord); border-radius: 6px; padding: .6rem; }
+.nom-transfo { font-weight: bold; }
+.numero { display: inline-block; width: 1.5rem; height: 1.5rem; line-height: 1.5rem; text-align: center; border-radius: 50%; background: #eee; margin-right: .3rem; font-size: .85rem; }
+.resume-transfo { color: var(--gris); font-size: .88rem; margin: .2rem 0 .4rem; }
+.ligne-params { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+
+.historique { margin: 0 0 .5rem; padding-left: 1.4rem; }
+.historique li { margin: .4rem 0; }
+.historique li.vide { list-style: none; margin-left: -1.4rem; color: var(--gris); }
+
+table.mat { border-left: 2px solid #333; border-right: 2px solid #333; border-radius: 4px; margin: .3rem .5rem; border-collapse: separate; border-spacing: .35rem .1rem; display: inline-table; vertical-align: middle; }
+table.mat td { text-align: right; min-width: 2rem; font-family: ui-monospace, Consolas, monospace; }
+table.mat.petite td { font-size: .85rem; min-width: 1.4rem; }
+.tableau { border-collapse: collapse; width: 100%; }
+.tableau th, .tableau td { border: 1px solid var(--bord); padding: .3rem .5rem; text-align: center; }
+
+@media (min-width: 900px) {
+  .atelier { grid-template-columns: 1fr 1fr; align-items: start; }
+  .zone-dessin, .zone-transfos { grid-column: auto; }
+  .grille-transfos { grid-template-columns: 1fr 1fr; }
+  canvas { height: 420px; }
+}
